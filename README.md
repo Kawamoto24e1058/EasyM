@@ -1,42 +1,36 @@
-# sv
+# EasyM
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+ブラウザだけで動く、**簡易音楽制作アプリ**です。ドラム・ベース・コードを自動で鳴らしながら、ボーカル音源を重ねてミックス・録音できます。
 
-## Creating a project
+## 主な機能
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **リズム**: キック / スネアを合成音源で生成。リズムは 4分・8分・16分、グルーヴは straight / swing / trap から選択
+- **アレンジャー**: A / B セクションとコード進行を持つ自動伴奏（32小節）
+- **ミキサー**: ボーカル・ドラム・ベース・コードそれぞれの音量とマスター音量を調整。リミッターで音割れを防止
+- **エフェクト**: リバーブ / ディレイの ON・OFF
+- **ボーカル再生**: 音声ファイルを GrainPlayer で再生
+- **ビジュアライザー**: 波形を Canvas にリアルタイム描画
+- **録音**: ブラウザ標準の MediaRecorder で演奏を録音して保存
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## 技術スタック
 
-To recreate this project with the same configuration:
+| 分類 | 使用技術 |
+| --- | --- |
+| フレームワーク | SvelteKit（Svelte 5）/ TypeScript |
+| 音声 | Tone.js（シンセ・エフェクト・トランスポート） |
+| スタイル | Tailwind CSS 4 |
 
-```sh
-# recreate this project
-npx sv@0.15.0 create --template minimal --types ts --add tailwindcss="plugins:none" --no-download-check --install npm ./
-```
+## セットアップ
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+ブラウザの仕様で、**音を出すには画面を一度タップ（操作）する必要があります**。
 
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバーを起動 |
+| `npm run build` | 本番ビルド |
+| `npm run check` | 型チェック |
